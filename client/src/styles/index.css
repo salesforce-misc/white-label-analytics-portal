@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-950: #060D1A;
+    --navy-900: #0C1A2E;
+    --navy-800: #122338;
+    --navy-700: #1A3050;
+    --electric-600: #0066FF;
+    --electric-500: #1A7AFF;
+    --surface: #F8FAFC;
+    --border: #E2E8F0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  h4, h5, h6 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary {
+    @apply bg-electric-600 text-white hover:bg-electric-500 focus:ring-electric-600 shadow-sm;
+    box-shadow: 0 1px 3px rgba(0, 102, 255, 0.25);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 focus:ring-slate-400 shadow-sm;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:ring-slate-400;
+  }
+
+  .btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-500 focus:ring-rose-600;
+  }
+
+  .btn-success {
+    @apply bg-emerald-600 text-white hover:bg-emerald-500 focus:ring-emerald-600;
+  }
+
+  /* ─── Form inputs ─────────────────────────────────────── */
+  .input {
+    @apply w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-white text-slate-800 placeholder-slate-400 transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-electric-600/20 focus:border-electric-600;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .input:hover {
+    @apply border-slate-300;
+  }
+
+  .label {
+    @apply block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ─── Cards ───────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 p-6;
+    box-shadow: 0 1px 3px 0 rgba(12, 26, 46, 0.06), 0 1px 2px -1px rgba(12, 26, 46, 0.04);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 cursor-pointer;
+  }
+
+  .card-hover:hover {
+    @apply border-electric-600/30;
+    box-shadow: 0 4px 16px 0 rgba(12, 26, 46, 0.10), 0 1px 4px -1px rgba(12, 26, 46, 0.06);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Badges ──────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-blue {
+    @apply badge bg-electric-100 text-electric-600;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-100 text-emerald-600;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-100 text-amber-600;
+  }
+
+  .badge-slate {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  /* ─── Page header ─────────────────────────────────────── */
+  .page-header {
+    @apply mb-8;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-navy-900;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-slate-500 mt-1.5;
+  }
+
+  /* ─── Site selector / select ──────────────────────────── */
+  .select {
+    @apply input appearance-none cursor-pointer pr-10 bg-white;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+
+  /* ─── Search input wrapper ────────────────────────────── */
+  .search-wrapper {
+    @apply relative;
+  }
+
+  .search-input {
+    @apply input pl-10;
+  }
+
+  .search-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none;
+  }
+
+  /* ─── Nav active state ────────────────────────────────── */
+  .nav-link {
+    @apply px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-white/15 text-white;
+  }
+
+  .nav-link-inactive {
+    @apply nav-link text-navy-300 hover:text-white hover:bg-white/10;
+  }
+
+  /* ─── Loading spinner ─────────────────────────────────── */
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-transparent;
+    border-top-color: currentColor;
+  }
+
+  /* ─── Sidebar item ────────────────────────────────────── */
+  .sidebar-item {
+    @apply rounded-lg cursor-pointer transition-all duration-150 select-none;
+  }
+
+  .sidebar-item-active {
+    @apply sidebar-item bg-electric-600/10 border border-electric-600/30;
+  }
+
+  .sidebar-item-inactive {
+    @apply sidebar-item bg-white border border-slate-200 hover:border-slate-300;
+    box-shadow: 0 1px 2px rgba(12, 26, 46, 0.04);
+  }
+
+  /* ─── Stat cards ──────────────────────────────────────── */
+  .stat-value {
+    @apply text-xl font-bold text-navy-900;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .stat-label {
+    @apply text-xs text-slate-500 uppercase tracking-wide font-medium;
+  }
+
+  /* ─── Table ───────────────────────────────────────────── */
+  .table-header {
+    @apply text-xs font-semibold text-slate-500 uppercase tracking-wide;
+  }
+
+  /* ─── Divider ─────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-slate-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+}
